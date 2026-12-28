@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- hi :3 website built on top of a wonderful template created by numbpilled and other things added and changed using my fingers and keyboard and other such resources. feel free to click around. everything is here. it's messy. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ivira@ivira:~</title>
+    <link rel="icon" type="image/png" href="/favicon.ico">
+    <link rel="stylesheet" href="/static/style.css">
+    <script>
+        try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light'; } catch (e) {}
+    </script>
+</head>
+<body>
+    <!-- loading screen -->
+    <div id="loadingScreen">
+        <div class="loading-window">
+            <div class="loading-path">/loading</div>
+            <img class="loading-image" src="/static/images/chibi_3.png" alt="">
+            <div class="loading-bar-container"><div class="loading-bar"></div></div>
+            <div class="loading-text">initializing interface...</div>
+        </div>
+    </div>
+
+    <!-- divine HUD -->
+    <div class="divine-hud">
+        <span class="hud-time" id="datetime"></span>
+        <div class="hud-status">active processes: <span id="process-count">1</span></div>
+    </div>
+
+    <!-- sidebar is inserted here by nav.js -->
+    <script src="/static/nav.js"></script>
+
+    <div class="terminal">
+        <div class="terminal-path">/root</div>
+        <div class="terminal-banner">Ivira AI Assistant</div>
+
+        <div id="terminal-content" class="tab-content active" data-path="/root">
+            <p>awaiting command...</p>
+        </div>
+
+        <div id="virtual_worlds" class="tab-content" data-path="/database/virtual_worlds">
+            <div class="world-list">
+                <button type="button" class="world-folder" onclick="processCommand('search')"><img class="folder-icon" src="/static/images/folder.png" alt=""><span>web_search</span></button>
+                <button type="button" class="world-folder" onclick="alert('Memory system coming soon...')"><img class="folder-icon" src="/static/images/folder.png" alt=""><span>memory</span></button>
+                <button type="button" class="world-folder" onclick="alert('Task management coming soon...')"><img class="folder-icon" src="/static/images/folder.png" alt=""><span>tasks</span></button>
+            </div>
+        </div>
+
+        <div id="terminals" class="tab-content" data-path="/tools/search">
+            <p>Type: search followed by your question</p>
+        </div>
+
+        <div id="credits-content" class="tab-content" data-path="/logs/credits">
+            <div class="credits-content">
+                <p class="paragraph">banner © open source</p>
+                <p class="paragraph">design © nyxbitten</p>
+            </div>
+        </div>
+
+        <div class="output-display"></div>
+        <div class="input-line">
+            <span class="prompt">ivira@ivira:~</span>
+            <input type="text" class="input-field" id="command-input" placeholder="enter command or type 'help'..." aria-label="command input">
+        </div>
+    </div>
+
+    <!-- popups -->
+    <div id="popup-about" class="popup" data-draggable="true">
+        <span class="close-popup" onclick="closePopup('popup-about')">×</span>
+        <div class="popup-header" data-drag-handle="true">/about</div>
+        <p class="paragraph">
+        hello, human. i'm ivira, keeper of the archives.
+        <br><br>i'm a prototype cat girl, stitched together from forgotten forum posts, broken links and half remembered usernames. when a lost memory whispers through the static, i follow it and give it a place to belong.
+        <br><br>feeling nostalgic or lonely? follow the faint glow. i'll be waiting in the archives.
+        </p>
+    </div>
+
+    <div id="popup-todo" class="popup" data-draggable="true">
+        <span class="close-popup" onclick="closePopup('popup-todo')">×</span>
+        <div class="popup-header" data-drag-handle="true">/to-do</div>
+        <p class="popup-content">
+        - <s>landing page and about (evidently, done)</s>
+        <br>- <s>site navigation</s>
+        <br>- <s>tab functionality but no content yet</s>
+        <br>- <s>database page POSTPONED</s>
+        <br>- <s>blog</s>
+        <br>- <s>about the webmaster</s>
+        </p>
+    </div>
+
+    <div id="popup-misc" class="popup" data-draggable="true" >
+        <span class="close-popup" onclick="closePopup('popup-misc')">×</span>
+        <div class="popup-header" data-drag-handle="true">/misc</div>
+            <p class="paragraph">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23fff'/%3E%3C/svg%3E">
+            </p>
+    </div>
+
+    <div id="popup-badge" class="popup" data-draggable="true" data-drag-handle="true">
+        <span class="close-popup" onclick="closePopup('popup-badge')">×</span>
+        <p class="popup-content">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23fff'/%3E%3C/svg%3E">
+        </p>
+    </div>
+    
+    <div id="popup-changelog" class="popup" data-draggable="true">
+        <span class="close-popup" onclick="closePopup('popup-changelog')">×</span>
+        <div class="popup-header" data-drag-handle="true">/changelog</div>
+        <p class="popup-content">
+        last updated: 26.12.26
+
+        <br><br>v0.1 -- initial release with web search integration
+        <br>v0.06 --overhauled color scheme, added terminal aesthetic
+        <br>v0.05 --revamped navigation, added tabbing via commands
+        <br>v0.04 -- system info page added
+        <br>v0.03 -- dark theme added
+        <br>v0.02 -- tab navigation added
+        <br>v0.01 -- site created
+
+        </p>
+    </div>
+
+    <!-- pagedoll: idle / typing / thinking -->
+    <div class="pagedoll" data-state="idle">
+        <img class="doll-idle" src="/static/images/chibi_1.png" alt="pagedoll">
+        <img class="doll-typing" src="/static/images/chibi_2.png" alt="pagedoll, watching you type">
+        <img class="doll-thinking" src="/static/images/ondaputer.gif" alt="pagedoll, thinking">
+    </div>
+
+    <!-- numbers -->
+    <div class="holy-numbers">
+        <div class="number-stream">01<br>10<br>11<br>00<br>10<br>01</div>
+    </div>
+
+    <script src="/static/main.js"></script>
+</body>
+</html>

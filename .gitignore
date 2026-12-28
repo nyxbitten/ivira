@@ -15,14 +15,10 @@ dist/
 build/
 *.egg
 
-# Ollama (local AI models)
-# ollama/.ollama/
-# .ollama/
+# LM Studio models
 # *.bin
 # *.safetensors
 # qwen*
-# llama*
-# mistral*
 
 # IDE settings
 .idea/
@@ -50,17 +46,12 @@ logs-*/
 *.temp
 tmp/
 
-# Environment variables (NEVER commit secrets!)
+# Environment variables (NOOO SECRETS!)
 .env
 .env.local
 .env.*.local
-.venv
-__pycache__
-*.pyc
-*.pyo
-*.pyd
 
-# Database files (SQLite memory storage)
+# Database files
 *.db
 *.sqlite
 *.sqlite3
@@ -103,6 +94,3 @@ env/
 .pytest_cache/
 .coverage
 htmlcov/
-
-# OS files
-*.DS_Store
